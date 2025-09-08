@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>موقعي — صفحة هبوط عصرية</title>
+  <meta name="description" content="قالب صفحة هبوط عربية خفيفة الاستعمال، ملف واحد فقط.">
+  <style>
+    :root{
+      --bg:#0f1115;--card:#151923;--muted:#8a93a6;--text:#e6e9f2;--brand:#5ac8fa;--brand-2:#7ef29a;--ring:#2a3140;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,"Noto Kufi Arabic",Tahoma,sans-serif}
+    a{color:var(--brand);text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1100px,92%);margin-inline:auto}
+    .nav{position:sticky;top:0;background:rgba(15,17,21,.7);backdrop-filter:blur(8px);z-index:50;border-bottom:1px solid #222}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo i{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:inline-grid;place-items:center;color:#0b0d12;font-weight:900}
+    .links{display:flex;gap:18px;align-items:center}
+    .links a{padding:8px 10px;border-radius:10px}
+    .links a:hover{background:#1b2130}
+    .menu-btn{display:none}
+    .btn{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b0d12;padding:10px 16px;border-radius:12px;font-weight:700;border:none;cursor:pointer;box-shadow:var(--shadow)}
+    .ghost{background:transparent;color:var(--text);border:1px solid #2b3242}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding:56px 0 24px}
+    .hero h1{font-size:clamp(28px,5vw,44px);margin:4px 0}
+    .hero p{color:var(--muted)}
+    .hero .card{background:linear-gradient(180deg,#161b26,#121621);border:1px solid #232a3c;border-radius:18px;padding:18px}
+    .grid{display:grid;gap:18px}
+    .features{grid-template-columns:repeat(3,1fr);margin:32px 0}
+    .card{background:var(--card);border:1px solid #222a3b;border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+    .card h3{margin:0 0 6px}
+    .muted{color:var(--muted)}
+    .section{padding:48px 0}
+    .section h2{font-size:clamp(22px,4vw,32px);margin:0 0 8px}
+    .badge{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid #2b3242;color:var(--muted);font-size:12px}
+    .pricing{grid-template-columns:repeat(3,1fr)}
+    .price{font-size:34px;font-weight:800}
+    .footer{padding:30px 0;border-top:1px solid #222a3b;color:var(--muted)}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;border:1px solid #2b3242;border-bottom-width:2px;border-radius:8px;padding:.1em .45em}
+    .ring{outline:2px solid transparent;outline-offset:2px}
+    .ring:focus{outline-color:var(--ring)}
+    .tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#182034;border:1px solid #283248}
+    .contact form{display:grid;gap:12px}
+    input,textarea{background:#121722;border:1px solid #232a3c;color:var(--text);border-radius:12px;padding:12px;resize:vertical}
+    .toggle{display:inline-flex;gap:10px;align-items:center}
+    .toggle input{appearance:none;width:44px;height:26px;border-radius:999px;background:#2b3242;position:relative;outline:none;cursor:pointer}
+    .toggle input:checked{background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+    .toggle input::after{content:"";position:absolute;inset:3px;right:auto;left:3px;width:20px;height:20px;background:#0b0d12;border-radius:999px;transition:.2s}
+    .toggle input:checked::after{left:21px}
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr}
+      .pricing{grid-template-columns:1fr}
+      .links{display:none}
+      .menu-btn{display:inline-flex}
+      nav.open .links{display:flex;flex-direction:column;position:absolute;right:4%;left:4%;top:60px;background:#111622;border:1px solid #222a3b;border-radius:14px;padding:12px}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <div class="logo"><i>★</i> <span>موقعي</span></div>
+      <div class="links" aria-label="روابط">
+        <a href="#home">الرئيسية</a>
+        <a href="#features">المزايا</a>
+        <a href="#services">الخدمات</a>
+        <a href="#work">الأعمال</a>
+        <a href="#pricing">الأسعار</a>
+        <a href="#contact">تواصل</a>
+        <label class="toggle" title="الوضع الليلي/النهاري">
+          <span class="muted" style="font-size:12px">وضع ليلي</span>
+          <input type="checkbox" id="themeToggle" />
+        </label>
+      </div>
+      <button class="btn ghost menu-btn" id="menuBtn" aria-label="قائمة">القائمة</button>
+    </div>
+  </nav>
+
+  <header class="container hero" id="home">
+    <div>
+      <span class="badge">قالب جاهز — ملف واحد</span>
+      <h1>ابدأ موقعك خلال <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">5 دقائق</span></h1>
+      <p class="muted">لا تعقيد، لا تمويه. صفحة هبوط عربية حديثة، سريعة، ومتوافقة مع الجوال. إن أردتها تقليدية: خذها كما هي. إن أردتها متقدمة: طوّر عليها.</p>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <a class="btn" href="#contact">ابدأ الآن</a>
+        <a class="btn ghost" href="#features">تعرّف أكثر</a>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px" class="muted">
+        <span class="tag"><span class="kbd">HTML</span> ملف واحد</span>
+        <span class="tag"><span class="kbd">RTL</span> يدعم العربية</span>
+        <span class="tag">خفيف وسريع ⚡</span>
+      </div>
+    </div>
+    <div class="card">
+      <img alt="لقطة توضيحية" src="https://picsum.photos/800/420?random=1" />
+    </div>
+  </header>
+
+  <section class="container section" id="features">
+    <h2>المزايا</h2>
+    <p class="muted">أهم ما يميز القالب — بلا لف ولا دوران.</p>
+    <div class="grid features">
+      <div class="card">
+        <h3>سريع وخفيف</h3>
+        <p class="muted">لا أطر ثقيلة. CSS و JS خفيفان داخل الملف.</p>
+      </div>
+      <div class="card">
+        <h3>مصمم للعربية</h3>
+        <p class="muted">اتجاه RTL وخط مناسب، بدون عبث بالتنسيق.</p>
+      </div>
+      <div class="card">
+        <h3>قابل للتوسّع</h3>
+        <p class="muted">أضف أقسامًا، غيّر الألوان، أو وصّل بباك-إند.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="services">
+    <h2>الخدمات</h2>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:18px">
+      <div class="card"><h3>تطوير مواقع</h3><p class="muted">من صفحة بسيطة إلى نظام متكامل.</p></div>
+      <div class="card"><h3>هوية بصرية</h3><p class="muted">شعار، ألوان، وخطوط تُشبهك.</p></div>
+      <div class="card"><h3>تحسين السرعة</h3><p class="muted">نزيل النفخات ونحسّن الأداء.</p></div>
+    </div>
+  </section>
+
+  <section class="container section" id="work">
+    <h2>أعمال مختارة</h2>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:18px">
+      <div class="card"><img src="https://picsum.photos/600/380?random=2" alt="مثال عمل"/><h3>مشروع ألف</h3><p class="muted">وصف قصير للعمل.</p></div>
+      <div class="card"><img src="https://picsum.photos/600/380?random=3" alt="مثال عمل"/><h3>مشروع باء</h3><p class="muted">وصف قصير للعمل.</p></div>
+      <div class="card"><img src="https://picsum.photos/600/380?random=4" alt="مثال عمل"/><h3>مشروع جيم</h3><p class="muted">وصف قصير للعمل.</p></div>
+    </div>
+  </section>
+
+  <section class="container section" id="pricing">
+    <h2>الأسعار</h2>
+    <div class="grid pricing">
+      <div class="card">
+        <h3>أساسي</h3>
+        <p class="price">$49</p>
+        <p class="muted">صفحة واحدة، تسليم سريع.</p>
+        <button class="btn" onclick="location.href='#contact'">اطلب الآن</button>
+      </div>
+      <div class="card" style="border-color:#355;position:relative">
+        <span class="badge" style="position:absolute;top:12px;left:12px">الأكثر شعبية</span>
+        <h3>احترافي</h3>
+        <p class="price">$149</p>
+        <p class="muted">حتى 5 صفحات + تحسين أداء.</p>
+        <button class="btn" onclick="location.href='#contact'">اطلب الآن</button>
+      </div>
+      <div class="card">
+        <h3>مخصص</h3>
+        <p class="price">حسب الطلب</p>
+        <p class="muted">حلول حسب مقاس مشروعك.</p>
+        <button class="btn" onclick="location.href='#contact'">اطلب الآن</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section contact" id="contact">
+    <h2>تواصل معنا</h2>
+    <p class="muted">اكتب لنا فكرة مشروعك — لن نبيعك ذهبًا مزيفًا.</p>
+    <form onsubmit="event.preventDefault(); alert('تم إرسال الرسالة (تجريبي).');">
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <input required class="ring" placeholder="الاسم" />
+        <input required class="ring" type="email" placeholder="البريد الإلكتروني" />
+      </div>
+      <input class="ring" placeholder="الموضوع" />
+      <textarea class="ring" rows="5" placeholder="الرسالة"></textarea>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn" type="submit">إرسال</button>
+        <span class="muted" style="font-size:14px">أو راسلنا على <a href="mailto:hello@example.com">hello@example.com</a></span>
+      </div>
+    </form>
+  </section>
+
+  <footer class="container footer">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div>© <span id="year"></span> موقعي. كل الحقوق محفوظة.</div>
+      <div style="display:flex;gap:14px">
+        <a href="#">الخصوصية</a>
+        <a href="#">الشروط</a>
+        <a href="#home">أعلى الصفحة ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // سنة ديناميكية
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // تبديل القائمة للجوال
+    const nav = document.getElementById('nav');
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click',()=>{ nav.classList.toggle('open'); });
+    // سكرول سلس
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id=a.getAttribute('href');
+        const el=document.querySelector(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); nav.classList.remove('open'); }
+      });
+    });
+    // تبديل الوضع الليلي/النهاري (تجميلي بسيط)
+    const toggle=document.getElementById('themeToggle');
+    const applyTheme=(dark)=>{
+      document.documentElement.style.setProperty('--bg', dark?'#0f1115':'#f7f7fb');
+      document.documentElement.style.setProperty('--card', dark?'#151923':'#ffffff');
+      document.documentElement.style.setProperty('--text', dark?'#e6e9f2':'#0d1425');
+      document.documentElement.style.setProperty('--muted', dark?'#8a93a6':'#5c637a');
+      document.documentElement.style.setProperty('--ring', dark?'#2a3140':'#cfd7ff');
+      document.body.style.background = getComputedStyle(document.documentElement).getPropertyValue('--bg');
+    };
+    // احفظ التفضيل
+    const saved=localStorage.getItem('prefers-dark');
+    if(saved!==null){ toggle.checked = saved==='1'; applyTheme(toggle.checked); }
+    toggle.addEventListener('change',()=>{ localStorage.setItem('prefers-dark', toggle.checked?'1':'0'); applyTheme(toggle.checked); });
+  </script>
+</body>
+</html>
